@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Les Privat Tempatles</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom fokus, hero dua kolom (teks + kartu editor kode), lalu bagian pendek berurutan dengan CTA diulang. */
+:root{
+  --bg:#F4F7F4; --surface:#FFFFFF; --fg:#10231E; --muted:#4D625B; --line:#D6E0DA;
+  --accent:#0B6E5A; --accent-fg:#FFFFFF; --pencil:#FFC83D; --pencil-fg:#10231E;
+  --code-bg:#0F1F1A; --code-fg:#D7EDE3; --code-dim:#7FA595; --danger:#B3261E;
+  --display:'Bricolage Grotesque','Plus Jakarta Sans',system-ui,sans-serif;
+  --body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1512; --surface:#122019; --fg:#E7F1EC; --muted:#9DB5AA; --line:#24372F;
+  --accent:#3FD0AE; --accent-fg:#06211A; --pencil:#FFC83D; --pencil-fg:#10231E;
+  --code-bg:#08110E; --code-fg:#D7EDE3; --code-dim:#6E9686; --danger:#FF8A80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1512; --surface:#122019; --fg:#E7F1EC; --muted:#9DB5AA; --line:#24372F;
+  --accent:#3FD0AE; --accent-fg:#06211A; --pencil:#FFC83D; --pencil-fg:#10231E;
+  --code-bg:#08110E; --code-fg:#D7EDE3; --code-dim:#6E9686; --danger:#FF8A80; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin-inline:auto}
+section{padding-block:56px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h2{font-size:clamp(1.7rem,4.6vw,2.4rem);font-weight:800}
+
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 24px;border-radius:12px;
+  font:700 1rem var(--body);text-decoration:none;background:var(--accent);color:var(--accent-fg);border:0;cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px var(--accent)}
+.btn.ghost{background:transparent;color:var(--fg);border:2px solid var(--line)}
+.btn.block{width:100%}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.2rem;text-decoration:none}
+.logo b{color:var(--accent)}
+.nav .btn{min-height:42px;padding:8px 16px;font-size:.9rem}
+
+/* hero */
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-block:32px 56px}
+.hero-grid>*{min-width:0}
+h1{font-size:clamp(2.2rem,7vw,3.7rem);font-weight:800}
+h1 mark{background:linear-gradient(transparent 80%,var(--pencil) 80% 94%,transparent 94%);color:inherit;padding:0 .08em}
+.lead{color:var(--muted);font-size:1.1rem;margin-top:18px;max-width:52ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:24px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.92rem}
+.facts li::before{content:"\2713";color:var(--accent);font-weight:700;margin-right:8px}
+
+.req{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 24px 50px -30px rgba(0,0,0,.45)}
+.req-top{display:flex;justify-content:space-between;gap:12px;font:500 .76rem var(--mono);color:var(--muted);margin-bottom:16px}
+.req dl{margin:0;display:grid;gap:0}
+.req dl div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.req dt{color:var(--muted);font-size:.85rem}
+.req dd{margin:0;font-weight:600}
+.req-foot{margin-top:6px;padding:12px 14px;border-radius:10px;background:var(--bg);color:var(--accent);font-weight:700;font-size:.9rem}
+.cats{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cats>*{min-width:0}
+.cat{display:block;text-decoration:none;color:inherit;transition:transform .15s ease,border-color .15s ease}
+.cat:hover{transform:translateY(-3px);border-color:var(--accent)}
+.cat span{display:inline-block;margin-top:12px;font-weight:700;font-size:.85rem;color:var(--accent)}
+
+/* promo bar */
+.promo{background:var(--fg);color:var(--bg);border-radius:16px;padding:20px 24px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.promo strong{font-family:var(--display);font-size:1.15rem}
+.timer{display:flex;gap:10px}
+.timer div{min-width:60px;text-align:center;background:rgba(127,127,127,.22);border-radius:10px;padding:8px 6px}
+.timer b{display:block;font:700 1.5rem var(--mono);font-variant-numeric:tabular-nums;line-height:1.2}
+.timer span{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+
+/* kartu umum */
+.grid{display:grid;gap:16px;margin-top:28px}
+.grid.cols3{grid-template-columns:repeat(3,1fr)}
+.grid>*{min-width:0}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.tile h3{font-size:1.15rem;font-weight:700;margin-bottom:8px}
+.tile p{color:var(--muted);font-size:.95rem}
+.tile .tag{display:inline-block;font:500 .78rem var(--mono);color:var(--accent);margin-bottom:10px}
+
+/* materi */
+.syllabus{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.syllabus li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.syllabus li>*{min-width:0}
+.syllabus .when{font:500 .85rem var(--mono);color:var(--accent);padding-top:2px}
+.syllabus h3{font-size:1.1rem;font-weight:700}
+.syllabus p{color:var(--muted);font-size:.95rem;margin-top:4px}
+
+/* harga */
+.price-box{background:var(--surface);border:2px solid var(--accent);border-radius:20px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;margin-top:28px}
+.price-box>*{min-width:0}
+.was{color:var(--muted);text-decoration:line-through;font-size:1.15rem}
+.now{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,8vw,3.6rem);line-height:1;margin:6px 0}
+.badge{display:inline-block;background:var(--pencil);color:var(--pencil-fg);font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:999px}
+.incl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.incl li::before{content:"\2713";color:var(--accent);font-weight:700;margin-right:10px}
+.note{color:var(--muted);font-size:.85rem;margin-top:14px}
+
+/* testimoni */
+.quote{display:flex;flex-direction:column;gap:14px}
+.quote blockquote{margin:0;font-size:1rem}
+.quote cite{font-style:normal;font-weight:700;font-size:.9rem}
+.quote small{color:var(--muted);display:block;font-weight:400}
+.sample{font-size:.72rem;font-weight:700;color:var(--danger);letter-spacing:.04em;text-transform:uppercase}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 1.4rem var(--mono);color:var(--accent);line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--muted);margin-top:10px;max-width:62ch}
+
+/* form + penutup */
+.final{background:var(--accent);color:var(--accent-fg);border-radius:24px;padding:40px 32px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.final>*{min-width:0}
+.final h2{color:inherit}
+.final p{opacity:.9;margin-top:12px}
+.form{display:grid;gap:12px}
+.form label{font-size:.85rem;font-weight:600}
+.form input,.form select{width:100%;min-height:48px;border-radius:10px;border:2px solid transparent;padding:10px 14px;font:500 1rem var(--body);background:var(--surface);color:var(--fg)}
+.form .btn{background:var(--pencil);color:var(--pencil-fg)}
+.wa-num{font:500 .85rem var(--mono);margin-top:4px}
+footer{padding-block:32px 48px;color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media (max-width:800px){
+  .hero-grid,.price-box,.final{grid-template-columns:1fr}
+  .grid.cols3,.cats{grid-template-columns:1fr}
+  .req dl div{grid-template-columns:80px 1fr}
+  .syllabus li{grid-template-columns:1fr;gap:4px}
+  section{padding-block:40px}
+  .final{padding:28px 20px}
+  .price-box{padding:24px 20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="#atas">tempat<b>les</b>.id</a>
+    <a class="btn js-wa" href="#daftar" data-msg="Halo, saya mau tanya les privat di Tempatles.id.">Tanya via WA</a>
+  </header>
+</div>
+
+<main id="atas">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Les privat untuk semua bidang</p>
+        <h1>Cari tutor les privat yang <mark>cocok</mark>, tanpa ribet.</h1>
+        <p class="lead">Dari pelajaran sekolah, bahasa, coding, musik, sampai mengaji. Sebut kebutuhanmu, kami carikan tutornya. Jadwal ikut kamu, belajar online atau tatap muka.</p>
+        <div class="cta-row">
+          <a class="btn js-wa" href="#daftar" data-msg="Halo, saya mau cari tutor les privat.">Daftar via WhatsApp</a>
+          <a class="btn ghost" href="#bidang">Lihat bidang les</a>
+        </div>
+        <ul class="facts">
+          <li>Jadwal fleksibel</li>
+          <li>Online &amp; offline</li>
+          <li>Tutor dicarikan sesuai kebutuhan</li>
+        </ul>
+      </div>
+      <div class="req" aria-label="Contoh permintaan les">
+        <div class="req-top"><span>Permintaan les</span><span>contoh</span></div>
+        <dl>
+          <div><dt>Bidang</dt><dd>Bahasa Inggris</dd></div>
+          <div><dt>Jadwal</dt><dd>Selasa &amp; Kamis, sore</dd></div>
+          <div><dt>Cara belajar</dt><dd>Online</dd></div>
+          <div><dt>Tujuan</dt><dd>Persiapan tes dan percakapan</dd></div>
+        </dl>
+        <div class="req-foot">Tutor yang cocok dicarikan untukmu</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="promo" role="group" aria-label="Promo berjalan">
+      <div>
+        <strong>Harga promo berakhir dalam</strong><br>
+        <small id="promo-end"></small>
+      </div>
+      <div class="timer" aria-live="off">
+        <div><b id="t-d">00</b><span>Hari</span></div>
+        <div><b id="t-h">00</b><span>Jam</span></div>
+        <div><b id="t-m">00</b><span>Menit</span></div>
+        <div><b id="t-s">00</b><span>Detik</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Kenapa privat</p>
+      <h2>Belajar sesuai kecepatanmu, bukan kecepatan kelas.</h2>
+      <div class="grid cols3">
+        <div class="tile"><span class="tag">01 jadwal</span><h3>Kamu yang atur jam</h3><p>Pilih hari dan jam yang cocok dengan sekolah atau kuliahmu. Bisa diskusi dulu dengan tutor sebelum mulai.</p></div>
+        <div class="tile"><span class="tag">02 tutor</span><h3>Tutor sesuai kebutuhan</h3><p>Kamu sebut targetnya: nilai sekolah, UTBK, kerja, atau hobi. Kami carikan tutor yang paling pas.</p></div>
+        <div class="tile"><span class="tag">03 fokus</span><h3>Satu murid, satu tutor</h3><p>Materi disusun dari kebutuhanmu, jadi waktu belajar tidak terbuang untuk hal yang sudah kamu kuasai.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bidang">
+    <div class="wrap">
+      <p class="eyebrow">Bidang les</p>
+      <h2>Pilih bidang yang kamu butuhkan.</h2>
+      <div class="cats">
+        <a class="tile cat js-wa" href="#daftar" data-msg="Halo, saya mau cari tutor untuk Les Akademik."><h3>Les Akademik</h3><p>SD sampai SMA, UTBK, dan semua mata pelajaran sekolah.</p><span>Tanya tutor &rarr;</span></a>
+        <a class="tile cat js-wa" href="#daftar" data-msg="Halo, saya mau cari tutor untuk Les Bahasa."><h3>Les Bahasa</h3><p>Inggris, Jepang, Mandarin, Arab, untuk sekolah, kerja, dan percakapan.</p><span>Tanya tutor &rarr;</span></a>
+        <a class="tile cat js-wa" href="#daftar" data-msg="Halo, saya mau cari tutor untuk Kursus Komputer."><h3>Kursus Komputer</h3><p>Coding, Microsoft Office, dan desain grafis, dari pemula sampai lanjut.</p><span>Tanya tutor &rarr;</span></a>
+        <a class="tile cat js-wa" href="#daftar" data-msg="Halo, saya mau cari tutor untuk Les Musik dan Seni."><h3>Musik &amp; Seni</h3><p>Gitar, piano, vokal, dan seni, online maupun tatap muka.</p><span>Tanya tutor &rarr;</span></a>
+        <a class="tile cat js-wa" href="#daftar" data-msg="Halo, saya mau cari tutor untuk Les Mengaji."><h3>Les Mengaji</h3><p>Mengaji, tajwid, dan belajar agama dengan ustadz atau ustadzah.</p><span>Tanya tutor &rarr;</span></a>
+        <a class="tile cat js-wa" href="#daftar" data-msg="Halo, saya mau cari tutor untuk Les Renang."><h3>Les Renang</h3><p>Instruktur renang untuk anak dan dewasa dengan jadwal latihan fleksibel.</p><span>Tanya tutor &rarr;</span></a>
+        <a class="tile cat js-wa" href="#daftar" data-msg="Halo, saya mau cari tutor untuk Kursus Mengemudi."><h3>Kursus Mengemudi</h3><p>Instruktur berpengalaman dengan jadwal yang terukur dan aman.</p><span>Tanya tutor &rarr;</span></a>
+        <a class="tile cat js-wa" href="#daftar" data-msg="Halo, saya mau cari tutor untuk Kursus Keterampilan Praktis."><h3>Keterampilan Praktis</h3><p>Public speaking, persiapan ujian, dan skill kerja lainnya.</p><span>Tanya tutor &rarr;</span></a>
+        <a class="tile cat js-wa" href="#daftar" data-msg="Halo, saya mau cari tutor untuk Privat SEO."><h3>Privat SEO</h3><p>Dari dasar sampai praktik optimasi website untuk UMKM dan bisnis.</p><span>Tanya tutor &rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="cara">
+    <div class="wrap">
+      <p class="eyebrow">Cara kerja</p>
+      <h2>Empat langkah sampai sesi pertama.</h2>
+      <ol class="syllabus">
+        <li><span class="when">Langkah 1</span><div><h3>Pilih bidang</h3><p>Pilih bidang les dan tentukan targetmu.</p></div></li>
+        <li><span class="when">Langkah 2</span><div><h3>Kirim kebutuhan</h3><p>Kirim jadwal, lokasi, dan cara belajar yang kamu mau lewat WhatsApp.</p></div></li>
+        <li><span class="when">Langkah 3</span><div><h3>Tutor dicarikan</h3><p>Kami carikan tutor yang cocok. Kamu bisa diskusi dulu sebelum mulai.</p></div></li>
+        <li><span class="when">Langkah 4</span><div><h3>Mulai belajar</h3><p>Bayar sesuai kesepakatan, lalu sesi pertama dimulai.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="harga">
+    <div class="wrap">
+      <p class="eyebrow">Harga</p>
+      <h2>Satu paket, harga promo minggu ini.</h2>
+      <div class="price-box">
+        <div>
+          <span class="badge">Hemat 50%</span>
+          <p class="was" style="margin-top:14px">Rp 1.200.000</p>
+          <p class="now">Rp 599.000</p>
+          <p style="color:var(--muted)">mulai dari, per paket 4 pertemuan</p>
+        </div>
+        <div>
+          <ul class="incl">
+            <li>4 sesi privat @ 90 menit</li>
+            <li>Tutor dicarikan sesuai bidang</li>
+            <li>Jadwal dan lokasi kamu yang pilih</li>
+            <li>Diskusi kebutuhan sebelum mulai</li>
+          </ul>
+          <a class="btn block js-wa" style="margin-top:22px" href="#daftar" data-msg="Halo, saya mau ambil promo les privat mulai Rp 599.000.">Ambil promo sekarang</a>
+        </div>
+      </div>
+      <p class="note">Harga akhir bergantung pada bidang dan tutor, dan dapat berubah setelah promo berakhir.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Testimoni</p>
+      <h2>Kata murid yang sudah belajar.</h2>
+      <div class="grid cols3">
+        <div class="tile quote">
+          <span class="sample">Contoh, ganti dengan testimoni asli</span>
+          <blockquote>“Tulis kutipan asli dari murid atau orang tua di sini.”</blockquote>
+          <cite>Nama murid<small>Kelas / kota</small></cite>
+        </div>
+        <div class="tile quote">
+          <span class="sample">Contoh, ganti dengan testimoni asli</span>
+          <blockquote>“Tulis kutipan asli dari murid atau orang tua di sini.”</blockquote>
+          <cite>Nama murid<small>Kelas / kota</small></cite>
+        </div>
+        <div class="tile quote">
+          <span class="sample">Contoh, ganti dengan testimoni asli</span>
+          <blockquote>“Tulis kutipan asli dari murid atau orang tua di sini.”</blockquote>
+          <cite>Nama murid<small>Kelas / kota</small></cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Pertanyaan yang sering diajukan</p>
+      <h2>Sebelum kamu daftar.</h2>
+      <div style="margin-top:28px">
+        <details><summary>Bidang apa saja yang tersedia?</summary><p>Akademik, bahasa, komputer, musik dan seni, mengaji, renang, mengemudi, keterampilan praktis, dan privat SEO. Kalau bidangmu belum ada di daftar, tanyakan lewat WhatsApp.</p></details>
+        <details><summary>Belajarnya online atau tatap muka?</summary><p>Dua-duanya tersedia. Sebutkan pilihan dan kotamu saat mendaftar, lalu kami carikan tutor yang sesuai.</p></details>
+        <details><summary>Saya pemula. Boleh ikut?</summary><p>Boleh. Tutor menyesuaikan materi dan kecepatan dengan levelmu.</p></details>
+        <details><summary>Bagaimana kalau tutornya kurang cocok?</summary><p>Kabari kami setelah sesi pertama. Kami carikan tutor pengganti tanpa biaya tambahan.</p></details>
+        <details><summary>Bagaimana cara bayarnya?</summary><p>Setelah bidang, jadwal, dan tutor disepakati lewat WhatsApp, kami kirim detail pembayaran. Sesi dimulai setelah pembayaran diterima.</p></details>
+        <details><summary>Bisa ganti jadwal?</summary><p>Bisa, asal diinformasikan ke tutor minimal sehari sebelum sesi.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="daftar">
+    <div class="wrap">
+      <div class="final">
+        <div>
+          <h2>Mulai belajar minggu ini.</h2>
+          <p>Isi tiga kolom di samping, lalu lanjutkan lewat WhatsApp. Kami balas dengan pilihan jadwal dan tutor.</p>
+          <p class="wa-num">WhatsApp: <span id="wa-show"></span></p>
+        </div>
+        <form class="form" id="f" autocomplete="off">
+          <div><label for="nama">Nama</label><input id="nama" name="nama" placeholder="Nama lengkap" required></div>
+          <div><label for="bidang">Bidang les</label>
+            <select id="bidang" name="bidang"><option>Les Akademik</option><option>Les Bahasa</option><option>Kursus Komputer</option><option>Les Musik dan Seni</option><option>Les Mengaji</option><option>Les Renang</option><option>Kursus Mengemudi</option><option>Kursus Keterampilan Praktis</option><option>Privat SEO</option></select></div>
+          <div><label for="mode">Cara belajar</label>
+            <select id="mode" name="mode"><option>Online</option><option>Tatap muka</option></select></div>
+          <a class="btn block" id="send" href="#daftar" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>© 2026 Les Privat · Tempatles.id</span>
+    <span>Harga promo berlaku sampai <span id="end2"></span></span>
+  </footer>
+</div>
+
+<script>
+/* ===== GANTI DATA DI SINI ===== */
+var CONFIG = {
+  waNumber: "6285725610430",          // nomor WA kamu, format 62 tanpa 0 di depan
+  waDisplay: "0857-2561-0430",        // tampilan nomor di halaman
+  promoEnd: "2026-12-02T23:59:59+07:00" // batas promo
+};
+/* ============================== */
+(function(){
+  var wa = "https://wa.me/" + CONFIG.waNumber + "?text=";
+  document.getElementById("wa-show").textContent = CONFIG.waDisplay;
+
+  // semua tombol WA
+  var btns = document.querySelectorAll(".js-wa");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].href = wa + encodeURIComponent(btns[i].getAttribute("data-msg"));
+    btns[i].target = "_blank"; btns[i].rel = "noopener";
+  }
+
+  // form -> pesan WA
+  var bidang = document.getElementById("bidang"), nama = document.getElementById("nama"), mode = document.getElementById("mode"), send = document.getElementById("send");
+  function updateSend(){
+    var n = nama.value.trim() || "(nama)";
+    var msg = "Halo, saya " + n + ". Saya mencari tutor untuk " + bidang.value + " (paket 4 pertemuan), belajar " + mode.value.toLowerCase() + ".";
+    send.href = wa + encodeURIComponent(msg);
+  }
+  nama.addEventListener("input", updateSend); mode.addEventListener("change", updateSend); bidang.addEventListener("change", updateSend); updateSend();
+
+  // timer
+  var end = new Date(CONFIG.promoEnd).getTime();
+  var fmt = new Intl.DateTimeFormat("id-ID", {day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit", timeZone:"Asia/Jakarta"});
+  var label = fmt.format(new Date(end)) + " WIB";
+  document.getElementById("promo-end").textContent = label;
+  document.getElementById("end2").textContent = label;
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  function tick(){
+    var d = Math.max(0, end - Date.now());
+    document.getElementById("t-d").textContent = p(Math.floor(d / 864e5));
+    document.getElementById("t-h").textContent = p(Math.floor(d % 864e5 / 36e5));
+    document.getElementById("t-m").textContent = p(Math.floor(d % 36e5 / 6e4));
+    document.getElementById("t-s").textContent = p(Math.floor(d % 6e4 / 1e3));
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
